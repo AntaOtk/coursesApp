@@ -5,16 +5,17 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.home.domain.SearchUseCase
+import com.example.home.domain.model.Course
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class HomeViewModel(searchUseCase: SearchUseCase): ViewModel() {
+class HomeViewModel(searchUseCase: SearchUseCase) : ViewModel() {
 
-    private val _text = MutableLiveData<String>().apply {
-        value = "This is home Fragment"
+    private val _courses = MutableLiveData<List<Course>>().apply {
+        listOf<Course>()
     }
-    val courses: LiveData<List<Course>> = _text
+    val courses: LiveData<List<Course>> = _courses
 
     private var searchJob: Job? = null
 
