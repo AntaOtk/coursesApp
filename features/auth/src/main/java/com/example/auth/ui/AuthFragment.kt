@@ -1,7 +1,8 @@
 package com.example.auth.ui
 
 import android.os.Bundle
-import android.util.Log
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,8 +17,7 @@ class AuthFragment : Fragment() {
     private val viewModel: AuthViewModel by viewModel()
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         _binding = FragmentAuthBinding.inflate(inflater, container, false)
         return binding.root
@@ -25,15 +25,51 @@ class AuthFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initForms()
+        observeViewModel()
         setButtons()
+    }
+
+    private fun observeViewModel() {
+        viewModel.isCorrect.observe(viewLifecycleOwner) { enable ->
+            binding.btnLogin.isEnabled = enable
+        }
+    }
+
+    private fun initForms() {
+        binding.etEmail.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s.toString().trim()
+                viewModel.setEmail(query)
+            }
+
+            override fun afterTextChanged(s: Editable?) {}
+        })
+        binding.etPassword.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s.toString().trim()
+                viewModel.setPassword(query)
+            }
+
+            override fun afterTextChanged(s: Editable?) {}
+        })
     }
 
     private fun setButtons() {
         with(binding) {
             btnLogin.setOnClickListener {
-                val koinStarted = org.koin.core.context.GlobalContext.getOrNull() != null
-                Log.d("DEBUG_KOIN", "Is Koin started on Home: $koinStarted")
                 viewModel.navigateToHome(findNavController())
+            }
+            btnSocialVk.setOnClickListener {
+                viewModel.navigateToVK(requireContext())
+            }
+
+            btnOk.setOnClickListener {
+                viewModel.navigateToOk(requireContext())
             }
         }
     }
