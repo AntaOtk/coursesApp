@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    //auth
+    <string name="screen_title_auth">Вход</string>
+    <string name="forgot_password">Забыл пароль</string>
+    <string name="btn_registration">Регистрация</string>
+    <string name="without_account">"Нету аккаунта? "</string>
+    <string name="field_password">Введите пароль</string>
+    <string name="field_title_email">Email</string>
+    <string name="field_title_password">Пароль</string>
+    <string name="field_email">example@gmail.com</string>
+    <string name="btn_auth_text">Вход</string>
+</resources>

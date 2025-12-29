@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">coursesApp</string>
+    <string name="title_home">Главная</string>
+    <string name="title_dashboard">Избранное</string>
+    <string name="title_notifications">Аккаунт</string>
+
+    //auth
+    <string name="screen_title_auth">Вход</string>
+    <string name="forgot_password">Забыл пароль</string>
+    <string name="btn_registration">Регистрация</string>
+    <string name="without_account">"Нету аккаунта? "</string>
+    <string name="field_password">Введите пароль</string>
+    <string name="field_title_email">Email</string>
+    <string name="field_title_password">Пароль</string>
+    <string name="field_email">example@gmail.com</string>
+
+    //home
+    <string name="search_hint">Search courses…</string>
+    <string name="sort_type">По дате добавления</string>
+    <string name="item_more">Подробнее ➜</string>
+
+</resources>

@@ -21,4 +21,12 @@ dependencyResolutionManagement {
 
 rootProject.name = "coursesApp"
 include(":app")
- 
+include(":features:auth")
+include(":features:favorites")
+include(":features:account")
+include(":features:home")
+include(":core:network")
+include(":core:common")
+include(":core:common")
+include(":core:database")
+include(":core:ui")
