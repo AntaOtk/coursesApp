@@ -40,6 +40,10 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:ui"))
+    implementation(project(":core:common"))
+    implementation(project(":core:database"))
+    implementation(project(":core:network"))
     implementation(project(":features:favorites"))
     implementation(project(":features:auth"))
     implementation(project(":features:home"))

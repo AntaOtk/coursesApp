@@ -1,5 +1,6 @@
 package com.example.home.ui
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -8,12 +9,23 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.home.databinding.FragmentHomeBinding
+import com.example.home.domain.model.Course
+import com.example.home.ui.adapter.CourseAdapter
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val viewModel: HomeViewModel by viewModel()
+    var coursesList = mutableListOf<Course>()
+    val courseAdapter = CourseAdapter(
+        onLikeClick = { course ->
+            viewModel.setFavorite()
+        },
+        onDetailsClick = { course ->
+            viewModel.navigateToDetails()
+        }
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -44,11 +56,15 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        // binding.rvCourses.adapter = courseAdapter
+        courseAdapter.submitList(coursesList)
+        binding.rvCourses.adapter = courseAdapter
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private fun observeViewModel() {
         viewModel.courses.observe(viewLifecycleOwner) { list ->
+            coursesList = list as MutableList<Course>
+            courseAdapter.notifyDataSetChanged()
         }
     }
 

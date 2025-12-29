@@ -10,7 +10,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class HomeViewModel(searchUseCase: SearchUseCase) : ViewModel() {
+class HomeViewModel(private val searchUseCase: SearchUseCase) : ViewModel() {
 
     private val _courses = MutableLiveData<List<Course>>().apply {
         listOf<Course>()
@@ -25,6 +25,12 @@ class HomeViewModel(searchUseCase: SearchUseCase) : ViewModel() {
             delay(300)
 
         }
+    }
+
+    fun setFavorite() {
+    }
+
+    fun navigateToDetails() {
     }
 
     override fun onCleared() {

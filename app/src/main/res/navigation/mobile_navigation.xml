@@ -1,25 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/navigation_home">
+    app:startDestination="@id/nav_auth">
 
-    <fragment
-        android:id="@+id/navigation_home"
-        android:name="HomeFragment"
-        android:label="@string/title_home"
-        tools:layout="@layout/fragment_home" />
+    <include app:graph="@navigation/nav_auth" />
+    <include app:graph="@navigation/nav_home" />
+    <include app:graph="@navigation/nav_favorites" />
+    <include app:graph="@navigation/nav_account" />
 
-    <fragment
-        android:id="@+id/navigation_dashboard"
-        android:name="com.example.coursesapp.authorisation.ui.AuthorisationFragment"
-        android:label="@string/title_dashboard"
-        tools:layout="@layout/fragment_dashboard" />
+    <action
+        android:id="@+id/action_global_to_home"
+        app:destination="@id/nav_home"
+        app:popUpTo="@id/nav_auth"
+        app:popUpToInclusive="true" />
 
-    <fragment
-        android:id="@+id/navigation_notifications"
-        android:name="com.example.coursesapp.ui.notifications.NotificationsFragment"
-        android:label="@string/title_notifications"
-        tools:layout="@layout/fragment_notifications" />
 </navigation>
