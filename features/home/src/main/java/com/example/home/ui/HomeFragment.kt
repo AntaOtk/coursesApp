@@ -74,7 +74,7 @@ class HomeFragment : Fragment() {
                     binding.progressBar.isVisible = state is UiState.Loading
 
                     when (state) {
-                        is UiState.Success -> courseAdapter.submitList(state.data)
+                        is UiState.Success -> courseAdapter.items = state.data
                         is UiState.Error -> showErrorDialog(state.message)
                         else -> Unit
                     }

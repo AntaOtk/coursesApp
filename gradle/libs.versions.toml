@@ -1,4 +1,5 @@
 [versions]
+adapterdelegates4KotlinDsl = "4.3.2"
 agp = "8.12.3"
 kotlin = "2.3.0"
 kotlinxSerializationJson = "1.9.0"
@@ -23,11 +24,12 @@ lifecycle = "2.10.0"
 cardview = "1.0.0"
 navigationRuntimeKtx = "2.9.6"
 serial = "2.3.0"
-adapterDelegates = "4.3.2"
 
 [libraries]
-adapter-delegates-dsl = { group = "com.hannesdorfmann.adapterdelegates4", name = "adapterdelegates4-kotlin-dsl", version.ref = "adapterDelegates" }
-adapter-delegates-viewbinding = { group = "com.hannesdorfmann.adapterdelegates4", name = "adapterdelegates4-kotlin-dsl-viewbinding", version.ref = "adapterDelegates" }
+adapterdelegates4-kotlin-dsl = { module = "com.hannesdorfmann:adapterdelegates4-kotlin-dsl", version.ref = "adapterdelegates4KotlinDsl" }
+adapterdelegates4-kotlin-dsl-layoutcontainer = { module = "com.hannesdorfmann:adapterdelegates4-kotlin-dsl-layoutcontainer", version.ref = "adapterdelegates4KotlinDsl" }
+adapterdelegates4-kotlin-dsl-viewbinding = { module = "com.hannesdorfmann:adapterdelegates4-kotlin-dsl-viewbinding", version.ref = "adapterdelegates4KotlinDsl" }
+adapterdelegates4-pagination = { module = "com.hannesdorfmann:adapterdelegates4-pagination", version.ref = "adapterdelegates4KotlinDsl" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

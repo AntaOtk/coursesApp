@@ -1,15 +1,16 @@
 package com.example.ui
 
-import com.example.common.model.Course
-import com.example.ui.databinding.ItemCourseBinding
-import com.example.ui.databinding.ItemCourseBinding.bind
+import com.example.common.models.Course
+import com.example.core.ui.R
+import com.example.core.ui.databinding.ItemCourseBinding
+import com.hannesdorfmann.adapterdelegates4.dsl.adapterDelegateViewBinding
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 fun courseAdapterDelegate(
     onLikeClick: (Course) -> Unit,
     onDetailsClick: (Course) -> Unit
-) = adapterDelegateViewBinding<Course, Any, ItemCourseBinding>(
+) = adapterDelegateViewBinding<Course, Course, ItemCourseBinding>(
     { layoutInflater, root -> ItemCourseBinding.inflate(layoutInflater, root, false) }
 ) {
     val dateFormatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale("ru"))
