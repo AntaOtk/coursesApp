@@ -30,4 +30,11 @@
         <item name="android:textColorHint">@color/white</item>
         <item name="android:textSize">14sp</item>
     </style>
+
+    <style name="CustomIndicatorShape" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:width">60dp</item>
+        <item name="android:height">32dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.Full</item>
+        <item name="android:color">@color/light_gray</item>
+    </style>
 </resources>
