@@ -6,9 +6,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.home.databinding.ItemCourseBinding
-import com.example.common.model.Course
-import com.example.ui.R
+import com.example.common.models.Course
+import com.example.core.ui.R
+import com.example.core.ui.databinding.ItemCourseBinding
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -20,11 +20,7 @@ class CourseAdapter(
     private val dateFormatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale("ru"))
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CourseViewHolder {
-        val binding = ItemCourseBinding.inflate(
-            LayoutInflater.from(parent.context),
-            parent,
-            false
-        )
+        val binding = ItemCourseBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return CourseViewHolder(binding)
     }
 

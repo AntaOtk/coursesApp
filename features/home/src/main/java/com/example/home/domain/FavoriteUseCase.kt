@@ -1,5 +1,7 @@
 package com.example.home.domain
 
+import com.example.common.models.Course
+
 interface FavoriteUseCase {
-    fun setFavorite(id: String, bool: Boolean)
+    suspend fun setFavorite(course: Course, bool: Boolean)
 }

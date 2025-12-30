@@ -1,8 +1,9 @@
 package com.example.home.ui
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.common.model.Course
+import com.example.common.models.Course
 import com.example.common.ui.UiState
 import com.example.home.domain.FavoriteUseCase
 import com.example.home.domain.SearchUseCase
@@ -42,7 +43,7 @@ class HomeViewModel(
 
     fun setFavorite(course: Course) {
         viewModelScope.launch {
-            favoriteUseCase.setFavorite(course.id, !course.hasLike)
+            favoriteUseCase.setFavorite(course, !course.hasLike)
             val currentState = _state.value
             if (currentState is UiState.Success) {
                 val updatedList = currentState.data.map {

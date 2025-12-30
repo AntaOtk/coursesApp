@@ -57,7 +57,7 @@ androidx-cardview = { group = "androidx.cardview", name = "cardview", version.re
 androidx-navigation-runtime-ktx = { group = "androidx.navigation", name = "navigation-runtime-ktx", version.ref = "navigationRuntimeKtx" }
 
 [bundles]
-networking = ["retrofit-core", "retrofit-gson","logging-interceptor","okhttp"]
+networking = ["retrofit-core", "retrofit-gson", "logging-interceptor", "okhttp"]
 lifecycle = ["lifecycle-viewmodel", "lifecycle-livedata"]
 
 [plugins]
@@ -66,5 +66,3 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "serial" }
-
-

@@ -6,12 +6,11 @@ import java.time.LocalDate
 
 @Entity(tableName = "courses")
 data class CourseEntity(
-    @PrimaryKey val id: String,
+    @PrimaryKey val id: Int,
     val title: String,
     val text: String,
     val price: Int,
     val rate: Double,
     val startDate: LocalDate,
-    val hasLike: Boolean,
     val publishDate: LocalDate
 )

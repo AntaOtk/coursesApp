@@ -33,12 +33,14 @@ android {
 
     buildFeatures {
         viewBinding = true
+        dataBinding = true
     }
 }
 
 dependencies {
-    implementation(project(":core:ui"))
+    api(project(":core:ui"))
     implementation(project(":core:network"))
+    implementation(project(":core:database"))
     implementation(project(":core:common"))
 
     implementation(libs.bundles.lifecycle)

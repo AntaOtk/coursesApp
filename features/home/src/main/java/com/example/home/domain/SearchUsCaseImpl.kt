@@ -1,8 +1,8 @@
 package com.example.home.domain
 
-import com.example.common.model.Course
+import com.example.common.models.Course
 import com.example.common.ui.UiState
-import com.example.network.repository.CoursesRepository
+import com.example.home.data.repository.CoursesRepository
 import kotlinx.coroutines.flow.Flow
 
 class SearchUseCaseImpl(private val coursesRepository: CoursesRepository) : SearchUseCase {

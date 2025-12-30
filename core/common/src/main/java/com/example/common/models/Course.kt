@@ -1,9 +1,9 @@
-package com.example.common.model
+package com.example.common.models
 
 import java.time.LocalDate
 
 data class Course(
-    val id: String,
+    val id: Int,
     val title: String,
     val text: String,
     val price: Int,

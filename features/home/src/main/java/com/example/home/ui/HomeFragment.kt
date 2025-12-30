@@ -11,7 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.common.model.Course
+import com.example.common.models.Course
 import com.example.common.ui.UiState
 import com.example.home.databinding.FragmentHomeBinding
 import com.example.home.ui.adapter.CourseAdapter
@@ -23,7 +23,6 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val viewModel: HomeViewModel by viewModel()
-    var coursesList = mutableListOf<Course>()
     val courseAdapter = CourseAdapter(
         onLikeClick = { course ->
             viewModel.setFavorite(course)
@@ -65,7 +64,6 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        courseAdapter.submitList(coursesList)
         binding.rvCourses.adapter = courseAdapter
     }
 

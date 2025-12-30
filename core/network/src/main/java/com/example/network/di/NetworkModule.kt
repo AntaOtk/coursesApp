@@ -3,8 +3,6 @@ package com.example.network.di
 import com.example.network.BuildConfig
 import com.example.network.api.CoursesApi
 import com.example.network.api.MockInterceptor
-import com.example.network.repository.CoursesRepository
-import com.example.network.repository.CoursesRepositoryImpl
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -41,5 +39,4 @@ val networkModule = module {
     }
 
     single<CoursesApi> { get<Retrofit>().create(CoursesApi::class.java) }
-    single<CoursesRepository> { CoursesRepositoryImpl(get()) }
 }
