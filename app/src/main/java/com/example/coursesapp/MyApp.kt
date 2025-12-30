@@ -7,6 +7,7 @@ import com.example.coursesapp.di.navigationModule
 import com.example.database.di.databaseModule
 import com.example.favorites.di.favoritesModule
 import com.example.home.di.homeModule
+import com.example.network.di.networkModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -21,6 +22,7 @@ class MyApp : Application() {
                 listOf(
                     navigationModule,
                     databaseModule,
+                    networkModule,
                     authModule,
                     homeModule,
                     accountModule,

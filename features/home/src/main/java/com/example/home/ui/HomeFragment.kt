@@ -1,16 +1,22 @@
 package com.example.home.ui
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.common.model.Course
+import com.example.common.ui.UiState
 import com.example.home.databinding.FragmentHomeBinding
-import com.example.home.domain.model.Course
 import com.example.home.ui.adapter.CourseAdapter
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class HomeFragment : Fragment() {
@@ -60,12 +66,28 @@ class HomeFragment : Fragment() {
         binding.rvCourses.adapter = courseAdapter
     }
 
-    @SuppressLint("NotifyDataSetChanged")
     private fun observeViewModel() {
-        viewModel.courses.observe(viewLifecycleOwner) { list ->
-            coursesList = list as MutableList<Course>
-            courseAdapter.notifyDataSetChanged()
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state.collect { state ->
+                    binding.progressBar.isVisible = state is UiState.Loading
+
+                    when (state) {
+                        is UiState.Success -> courseAdapter.submitList(state.data)
+                        is UiState.Error -> showErrorDialog(state.message)
+                        else -> Unit
+                    }
+                }
+            }
         }
+    }
+
+    fun Fragment.showErrorDialog(message: String) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Ошибка")
+            .setMessage(message)
+            .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+            .show()
     }
 
     override fun onDestroyView() {

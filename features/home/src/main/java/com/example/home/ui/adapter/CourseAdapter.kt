@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.home.databinding.ItemCourseBinding
-import com.example.home.domain.model.Course
+import com.example.common.model.Course
 import com.example.ui.R
 import java.time.format.DateTimeFormatter
 import java.util.Locale

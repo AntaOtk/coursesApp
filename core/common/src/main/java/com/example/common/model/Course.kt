@@ -1,4 +1,4 @@
-package com.example.home.domain.model
+package com.example.common.model
 
 import java.time.LocalDate
 
