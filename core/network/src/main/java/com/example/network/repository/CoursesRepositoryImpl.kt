@@ -1,6 +1,5 @@
 package com.example.network.repository
 
-import android.util.Log
 import com.example.common.model.Course
 import com.example.common.ui.UiState
 import com.example.network.api.CoursesApi
@@ -16,7 +15,6 @@ class CoursesRepositoryImpl(private val api: CoursesApi) : CoursesRepository {
     override fun getCourses(): Flow<UiState<List<Course>>> = flow {
         try {
             val response = api.getCourses()
-            Log.e("COCOCO",response.toString())
             val domainData = response.courses.map { dto -> mapToDomain(dto) }
             emit(UiState.Success(domainData))
         } catch (e: Exception) {

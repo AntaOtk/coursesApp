@@ -26,7 +26,7 @@ class HomeFragment : Fragment() {
     var coursesList = mutableListOf<Course>()
     val courseAdapter = CourseAdapter(
         onLikeClick = { course ->
-            viewModel.setFavorite()
+            viewModel.setFavorite(course)
         },
         onDetailsClick = { course ->
             viewModel.navigateToDetails()
@@ -59,6 +59,9 @@ class HomeFragment : Fragment() {
 
             override fun afterTextChanged(s: Editable?) {}
         })
+        binding.tvSort.setOnClickListener {
+            viewModel.sortCoursesByDate()
+        }
     }
 
     private fun setupRecyclerView() {
