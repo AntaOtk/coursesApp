@@ -18,12 +18,12 @@ class AuthViewModel(private val authUseCase: AuthUseCase, private val navigator:
     private var password: String = ""
 
     fun setEmail(text: String) {
-        emeil = text
+        emeil = text.trim()
         verify(emeil, password)
     }
 
     fun setPassword(text: String) {
-        password = text
+        password = text.trim()
         verify(emeil, password)
     }
 

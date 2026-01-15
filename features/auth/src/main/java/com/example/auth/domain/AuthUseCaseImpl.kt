@@ -7,8 +7,9 @@ class AuthUseCaseImpl : AuthUseCase {
         login: String,
         password: String
     ) = flow {
-        val isCorrect = login.isNotEmpty() && android.util.Patterns.EMAIL_ADDRESS.matcher(login)
-            .matches() && password.isNotEmpty()
+        val isCorrect = login.isNotEmpty() && login.isValidEmail() && password.isNotEmpty()
         emit(isCorrect)
     }
+
+    private fun String.isValidEmail(): Boolean = matches(Regex("^[a-zA-Z0-9._-]+@[a-zA-z0-9._-]+\\.[a-zA-Z]{2,}$"))
 }
