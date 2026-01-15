@@ -7,7 +7,7 @@ class AuthUseCaseImpl : AuthUseCase {
         login: String,
         password: String
     ) = flow {
-        val isCorrect = login.isNotEmpty() && login.trim().isValidEmail() && password.isNotEmpty()
+        val isCorrect = login.isNotEmpty() && login.isValidEmail() && password.isNotEmpty()
         emit(isCorrect)
     }
 
