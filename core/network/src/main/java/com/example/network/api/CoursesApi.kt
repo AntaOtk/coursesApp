@@ -4,6 +4,6 @@ import com.example.network.modelsDto.CoursesResponse
 import retrofit2.http.GET
 
 interface CoursesApi {
-    @GET("get_courses")
+    @GET("u/0/uc?id=15arTK7XT2b7Yv4BJsmDctA4Hg-BbS8-q&export=download")
     suspend fun getCourses(): CoursesResponse
 }
